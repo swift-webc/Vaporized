@@ -27,12 +27,12 @@ public extension Application {
         }
     }
 
-    /// `~/api-runtime/<name>/logs/service.log`, the layout Server's `ServerRuntime` uses.
+    /// `~/serverdata/<name>/logs/service.log`, the layout Server's `ServerRuntime` uses.
     static func serviceLog(
         _ name: String
     ) -> URL {
         URL.homeDirectory
-            .appendingPathComponent("api-runtime", isDirectory: true)
+            .appendingPathComponent("serverdata", isDirectory: true)
             .appendingPathComponent(name, isDirectory: true)
             .appendingPathComponent("logs", isDirectory: true)
             .appendingPathComponent("service.log")
