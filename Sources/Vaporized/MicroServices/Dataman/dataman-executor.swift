@@ -44,7 +44,7 @@ public final class LegacyDatamanExecutor: DatamanDatabaseExecutor {
     ) async throws -> DatamanResponse {
         let query = PSQLQueryConstructor.selectQuery(from: request)
             
-        let debugger = try StandardLogger(for: "Debugging")
+        let debugger = try StandardLogger(logFileURL: Application.serviceLog("debugging"))
         debugger.debug("[SQL] \(query.sql) -- \(query.parameters)")
 
         let rows: [PostgresRow] = try await withCheckedThrowingContinuation { cont in
